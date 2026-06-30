@@ -1,0 +1,15 @@
+from pathlib import Path
+
+path = Path('frontend/src/App.jsx')
+text = path.read_text(encoding='utf-8', errors='replace')
+text = text.replace('â”€', '-')
+text = text.replace('\u2500', '-')
+text = text.replace('─', '-')
+text = text.replace('—', '-')
+text = text.replace('–', '-')
+text = text.replace('…', '...')
+text = text.replace('“', '"').replace('”', '"').replace('‘', "'").replace('’', "'")
+text = text.replace('Welcome to Marsh Warden! 🌿 I\'m your AI-powered assistant', "Welcome to Marsh Warden! \\u{1F33F} I'm your AI-powered assistant")
+path.write_text(text, encoding='utf-8')
+print('updated', path)
+print('remaining non-ascii codepoints:', sorted({ord(ch) for ch in text if ord(ch) > 127}))

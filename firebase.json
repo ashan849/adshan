@@ -1,0 +1,24 @@
+{
+    "auth":  {
+                 "providers":  {
+                                   "googleSignIn":  {
+                                                        "oAuthBrandDisplayName":  "Marsh Warden",
+                                                        "supportEmail":  "your-support-email@example.com"
+                                                    }
+                               }
+             },
+    "hosting":  {
+                    "public":  "frontend/dist",
+                    "ignore":  [
+                                   "firebase.json",
+                                   "**/.*",
+                                   "**/node_modules/**"
+                               ],
+                    "rewrites":  [
+                                     {
+                                         "destination":  "/index.html",
+                                         "source":  "**"
+                                     }
+                                 ]
+                }
+}
